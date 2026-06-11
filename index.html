@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Enfermedades Infecciosas</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -332,33 +352,11 @@
             .fede-avatar-large { width: 80px; height: 80px; }
             .tutor-bubble::after { display: none; }
         }
-/* 🐾 HUELLAS SUAVES FICDE */
-.huella {
-    position: fixed;
-    pointer-events: none;
-    font-size: 22px;
-    opacity: 0.85;
-    z-index: 9999;
-    color: var(--ficde-naranja);
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-    animation: huellaFade 2.8s ease-out forwards;
-}
-
-@keyframes huellaFade {
-    0% {
-        transform: scale(1) translateY(0);
-        opacity: 0.85;
-    }
-    100% {
-        transform: scale(0.75) translateY(24px);
-        opacity: 0;
-    }
-}
     </style>
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -385,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Enfermedades Infecciosas</div>
+            <div class="module-tag">Módulo: Enfermedades Infecciosas</div>
         </header>
 
         <div id="selectionScreen">
@@ -401,25 +399,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Conceptos clave de infección, agentes, vías de transmisión y prevención básica.</div>
+                    <div class="block-desc">Concepto de enfermedad infecciosa, tríada epidemiológica, tipos de determinantes, mecanismos de transmisión, categorías de hospedadores, microbiología bacteriana, estructura viral y ciclos biológicos.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Riesgos de brotes, zoonosis, antibióticos, aislamiento y control de reservorios.</div>
+                    <div class="block-desc">Diferencias entre patogenicidad y virulencia, riesgos del periodo de contagio, fases de crecimiento bacteriano, mutabilidad viral, acciones patógenas parasitarias, peligros del moquillo e importancia del calostro.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Brotes en refugios, cuadros digestivos y respiratorios, mordeduras, vectores y casos crónicos.</div>
+                    <div class="block-desc">Síntomas de Parvovirus, transmisión de Rabia, diagnóstico de Botulismo, fases de la Brucelosis, contagio de Leptospirosis, síntomas de Calicivirus, transmisión de Leucemia felina y virosis en neonatos.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Bioseguridad diaria, manejo de material, registros sanitarios y apoyo al plan sanitario.</div>
+                    <div class="block-desc">Procedimiento de tinción Gram, pasos de la infección viral, elementos de un ciclo biológico, desinfección en Panleucopenia, tratamiento de Tétanos, desparasitación externa y diagnóstico de Hemobartonellosis.</div>
                 </div>
             </div>
         </div>
@@ -470,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -516,596 +514,553 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-        // ===== ACTIVIDADES: MÓDULO – ENFERMEDADES INFECCIOSAS =====
-const modules = {
-
-  // ===================== SÍNTESIS =====================
-  sintesis: [
-    {
-      type: 'traffic',
-      badge: 'Conceptos',
-      title: 'Infección, contagio y enfermedad',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Una infección es la invasión y multiplicación de un agente patógeno en el organismo', color: 'green' },
-        { text: 'Contagio es la transmisión del agente desde una fuente a un nuevo hospedador', color: 'green' },
-        { text: 'Toda infección produce enfermedad clínica visible', color: 'red' },
-        { text: 'Un animal puede ser portador sin mostrar síntomas evidentes', color: 'green' }
-      ],
-      tutor: 'Diferenciá presencia del agente, transmisión y aparición de signos clínicos.',
-      explanation: 'En enfermedades infecciosas se distinguen infección, contagio, estado de portador y enfermedad clínica.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Agentes',
-      title: 'Agentes infecciosos frecuentes',
-      instruction: 'Selecciona tipos de agentes que pueden causar enfermedades infecciosas.',
-      items: [
-        { text: 'Bacterias', correct: true },
-        { text: 'Virus', correct: true },
-        { text: 'Hongos', correct: true },
-        { text: 'Parásitos (protozoos, helmintos, ectoparásitos)', correct: true }
-      ],
-      tutor: 'Pensá siempre qué tipo de agente estás enfrentando para elegir medidas de control.',
-      explanation: 'Las enfermedades infecciosas tienen etiologías diversas según el agente implicado.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Vías',
-      title: 'Vías de transmisión',
-      instruction: 'Marca en verde las vías de transmisión posibles.',
-      items: [
-        { text: 'Contacto directo entre animales', color: 'green' },
-        { text: 'Ingesta de agua o alimentos contaminados', color: 'green' },
-        { text: 'Vectores como mosquitos, garrapatas o pulgas', color: 'green' },
-        { text: 'Mirar al animal a distancia sin contacto', color: 'red' }
-      ],
-      tutor: 'Ubicá claramente cómo entra el agente al organismo.',
-      explanation: 'Las vías de transmisión condicionan las estrategias de prevención y control.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Prevención',
-      title: 'Medidas básicas de prevención',
-      instruction: 'Selecciona medidas preventivas frente a enfermedades infecciosas.',
-      items: [
-        { text: 'Vacunación según especie y calendario', correct: true },
-        { text: 'Desparasitación interna y externa periódica', correct: true },
-        { text: 'Higiene ambiental y manejo de residuos', correct: true },
-        { text: 'Aislamiento de animales enfermos o sospechosos', correct: true }
-      ],
-      tutor: 'La prevención combina vacunas, higiene y manejo sanitario del grupo.',
-      explanation: 'Las estrategias preventivas reducen la circulación de agentes y la presentación de brotes.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Respuesta',
-      title: 'Respuesta del hospedador',
-      instruction: 'Marca en verde las afirmaciones correctas sobre la respuesta del animal.',
-      items: [
-        { text: 'El sistema inmune es clave para controlar la infección', color: 'green' },
-        { text: 'El estado nutricional y el estrés influyen en la susceptibilidad', color: 'green' },
-        { text: 'Todos los animales responden igual ante el mismo agente', color: 'red' },
-        { text: 'La edad puede modificar la gravedad de la enfermedad', color: 'green' }
-      ],
-      tutor: 'Pensá siempre en el equilibrio entre agresividad del agente y defensas del hospedador.',
-      explanation: 'La susceptibilidad depende de factores inmunitarios, ambientales y del estado general.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Zoonosis',
-      title: 'Zoonosis y bioseguridad',
-      instruction: 'Selecciona afirmaciones correctas sobre zoonosis.',
-      items: [
-        { text: 'Son enfermedades que se transmiten entre animales y seres humanos', correct: true },
-        { text: 'Requieren medidas especiales de protección del personal', correct: true },
-        { text: 'No representan riesgo para quienes manipulan animales', correct: false },
-        { text: 'Incluyen ejemplos como rabia, leptospirosis o toxoplasmosis', correct: true }
-      ],
-      tutor: 'En sospecha de zoonosis, la protección personal es prioritaria.',
-      explanation: 'Las zoonosis conectan salud animal y salud pública, exigiendo protocolos de bioseguridad.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Vacunas',
-      title: 'Objetivos de la vacunación',
-      instruction: 'Marca en verde las ideas correctas.',
-      items: [
-        { text: 'Estimular la respuesta inmune antes del contacto con el agente', color: 'green' },
-        { text: 'Reducir la gravedad de la enfermedad si ocurre la infección', color: 'green' },
-        { text: 'Eliminar completamente la necesidad de otras medidas preventivas', color: 'red' },
-        { text: 'Contribuir a la protección del grupo (inmunidad de rebaño)', color: 'green' }
-      ],
-      tutor: 'La vacunación es una herramienta más dentro del plan sanitario, no la única.',
-      explanation: 'Los programas de vacunación buscan protección individual y colectiva frente a agentes específicos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Signos',
-      title: 'Signos generales de enfermedad infecciosa',
-      instruction: 'Selecciona signos que pueden aparecer en muchas infecciones.',
-      items: [
-        { text: 'Fiebre', correct: true },
-        { text: 'Letargia y anorexia', correct: true },
-        { text: 'Pérdida de peso', correct: true },
-        { text: 'Aumento de secreciones (nasales, oculares, etc.)', correct: true }
-      ],
-      tutor: 'Estos signos son poco específicos, pero alertan sobre procesos sistémicos.',
-      explanation: 'Muchas infecciones cursan con síndrome febril y compromiso del estado general.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Reservorios',
-      title: 'Reservorios y portadores',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Un reservorio mantiene el agente en la naturaleza', color: 'green' },
-        { text: 'Un portador puede eliminar el agente sin mostrar enfermedad', color: 'green' },
-        { text: 'Solo los animales clínicamente enfermos transmiten infecciones', color: 'red' },
-        { text: 'Controlar reservorios es parte del control de la enfermedad', color: 'green' }
-      ],
-      tutor: 'Pensá en qué especies mantienen el ciclo del agente y cuáles actúan como hospedadores finales.',
-      explanation: 'Reservorios y portadores silenciosos son claves en la epidemiología de las infecciones.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Cadena',
-      title: 'Cadena epidemiológica',
-      instruction: 'Selecciona los eslabones básicos de la cadena de infección.',
-      items: [
-        { text: 'Agente infeccioso', correct: true },
-        { text: 'Fuente o reservorio', correct: true },
-        { text: 'Vía de salida y vía de entrada', correct: true },
-        { text: 'Huésped susceptible', correct: true }
-      ],
-      tutor: 'Romper cualquiera de estos eslabones ayuda a controlar la enfermedad.',
-      explanation: 'La cadena epidemiológica resume cómo pasa el agente desde una fuente hasta un nuevo hospedador susceptible.'
-    }
-  ],
-
-  // ===================== ANÁLISIS CRÍTICO =====================
-  analisis: [
-    {
-      type: 'text',
-      badge: 'Riesgo',
-      title: 'Identificación de riesgos infecciosos',
-      instruction: 'Explica con tus palabras qué factores aumentarían el riesgo de brotes infecciosos en un grupo de animales alojados juntos.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('hacin') || v.includes('densidad') || v.includes('estre')) &&
-          (v.includes('vacun') || v.includes('despar') || v.includes('profil')) &&
-          (v.includes('higien') || v.includes('limpieza') || v.includes('manejo'))
-        );
-      },
-      tutor: 'Mencioná al menos condiciones de alojamiento, estado sanitario y manejo.',
-      explanation: 'Las condiciones de hacinamiento, estrés y falta de profilaxis favorecen brotes infecciosos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Zoonosis',
-      title: 'Bioseguridad del equipo',
-      instruction: 'Selecciona medidas de protección personal adecuadas ante una posible zoonosis.',
-      items: [
-        { text: 'Uso de guantes desechables y lavado de manos', correct: true },
-        { text: 'Uso de barbijo o protección ocular cuando hay riesgo de aerosoles o salpicaduras', correct: true },
-        { text: 'Evitar comer o beber en áreas de atención de animales', correct: true },
-        { text: 'Manipular fluidos sin protección porque “es rápido”', correct: false }
-      ],
-      tutor: 'La bioseguridad protege tanto al personal como a otros pacientes.',
-      explanation: 'Las zoonosis requieren protocolos de protección personal y ambiental para reducir el riesgo de transmisión.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Antibióticos',
-      title: 'Uso responsable de antibióticos',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Deben usarse solo cuando hay indicación clínica y diagnóstico presuntivo adecuado', color: 'green' },
-        { text: 'El uso indiscriminado favorece resistencia bacteriana', color: 'green' },
-        { text: 'Se pueden usar sin control de dosis ni duración', color: 'red' },
-        { text: 'Seguir las pautas indicadas por el veterinario es clave', color: 'green' }
-      ],
-      tutor: 'El uso inadecuado de antibióticos complica el manejo de enfermedades infecciosas.',
-      explanation: 'La resistencia antimicrobiana se asocia a uso excesivo o incorrecto de antibióticos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Clínica',
-      title: 'Signos de alarma en infecciones',
-      instruction: 'Selecciona signos que deberían considerarse de alarma en un cuadro infeccioso.',
-      items: [
-        { text: 'Fiebre alta persistente', correct: true },
-        { text: 'Depresión marcada y rechazo completo de alimento', correct: true },
-        { text: 'Dificultad respiratoria o mucosas cianóticas', correct: true },
-        { text: 'Hemorragias visibles o petequias', correct: true }
-      ],
-      tutor: 'Estos signos indican compromiso sistémico y posible necesidad de atención urgente.',
-      explanation: 'Algunas manifestaciones sugieren evolución grave de la enfermedad infecciosa.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Vacunación',
-      title: 'Interpretar esquemas de vacunación',
-      instruction: 'Marca en verde las prácticas correctas.',
-      items: [
-        { text: 'Respetar las edades mínimas y refuerzos indicados', color: 'green' },
-        { text: 'Vacunar animales enfermos sin valoración previa', color: 'red' },
-        { text: 'Registrar lote, fecha y tipo de vacuna aplicada', color: 'green' },
-        { text: 'Considerar el riesgo local de determinadas enfermedades al planificar el calendario', color: 'green' }
-      ],
-      tutor: 'La vacunación es un acto sanitario que debe quedar bien documentado.',
-      explanation: 'Los calendarios vacunales se adaptan a la epidemiología y al estado del paciente.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Reservorios',
-      title: 'Control de reservorios y vectores',
-      instruction: 'Selecciona acciones que ayudan a reducir la transmisión de infecciones.',
-      items: [
-        { text: 'Control de pulgas, garrapatas y mosquitos', correct: true },
-        { text: 'Control de roedores y otros animales sinantrópicos', correct: true },
-        { text: 'Manejo adecuado de aguas estancadas y residuos', correct: true },
-        { text: 'Permitir libre acceso de vectores a las áreas de animales', correct: false }
-      ],
-      tutor: 'Recordá que muchos agentes dependen de vectores o reservorios para mantenerse.',
-      explanation: 'El control de vectores y reservorios es componente esencial de la prevención.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Aislamiento',
-      title: 'Medidas de aislamiento',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Separar animales enfermos de los sanos cuando hay sospecha de contagio', color: 'green' },
-        { text: 'Usar material de limpieza exclusivo para el área de aislamiento', color: 'green' },
-        { text: 'Permitir libre circulación entre áreas sin cambiar de guantes o ropa', color: 'red' },
-        { text: 'Desinfectar adecuadamente las superficies tras cada uso', color: 'green' }
-      ],
-      tutor: 'El aislamiento busca cortar la cadena de transmisión dentro del establecimiento.',
-      explanation: 'Las prácticas de aislamiento reducen la diseminación del agente entre animales y ambientes.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Diagnóstico',
-      title: 'Apoyo al diagnóstico infeccioso',
-      instruction: 'Selecciona formas en que el equipo puede aportar al diagnóstico.',
-      items: [
-        { text: 'Tomar y conservar muestras siguiendo indicaciones (sangre, hisopados, heces, etc.)', correct: true },
-        { text: 'Etiquetar claramente muestras con datos del paciente', correct: true },
-        { text: 'Registrar fecha y hora de la toma', correct: true },
-        { text: 'Enviar muestras sin identificación al laboratorio', correct: false }
-      ],
-      tutor: 'La calidad de las muestras condiciona la confiabilidad de los resultados.',
-      explanation: 'El diagnóstico de muchas infecciones se apoya en pruebas de laboratorio que requieren buenas muestras.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Crónico',
-      title: 'Infecciones crónicas y portadores',
-      instruction: 'Marca en verde las afirmaciones correctas.',
-      items: [
-        { text: 'Algunas infecciones pueden volverse crónicas y persistir largo tiempo', color: 'green' },
-        { text: 'Los animales crónicos o portadores pueden ser fuente de contagio', color: 'green' },
-        { text: 'Una vez desaparecidos los signos, siempre se elimina por completo el agente', color: 'red' },
-        { text: 'El seguimiento a largo plazo es importante en ciertas enfermedades', color: 'green' }
-      ],
-      tutor: 'No todos los casos terminan cuando se resuelven los signos clínicos visibles.',
-      explanation: 'Determinadas infecciones dejan portadores o cuadros crónicos que mantienen el agente en la población.'
-    },
-    {
-      type: 'text',
-      badge: 'Rol asistente',
-      title: 'Papel del asistente en el control de infecciones',
-      instruction: 'Describe brevemente cómo puede colaborar el asistente veterinario en la prevención y control de enfermedades infecciosas en una clínica o refugio.',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('higien') || v.includes('limpieza') || v.includes('desinfect')) &&
-          (v.includes('registro') || v.includes('vacun') || v.includes('muestr')) &&
-          (v.includes('colabor') || v.includes('equipo') || v.includes('veterin'))
-        );
-      },
-      tutor: 'Pensá en higiene, manejo, observación y registro como tus principales herramientas.',
-      explanation: 'El asistente juega un rol clave en la implementación diaria de las medidas de control y prevención.'
-    }
-  ],
-
-  // ===================== ESCENARIOS =====================
-  escenarios: [
-    {
-      type: 'text',
-      badge: 'Brotes',
-      title: 'Brotes en un refugio',
-      instruction: 'En un refugio comienzan a aparecer varios perros con tos, secreción nasal y fiebre. ¿Qué medidas inmediatas tomarías para limitar la propagación?',
-      validation: (raw) => {
-        const v = normalizar(raw);
-        return (
-          (v.includes('aisl') || v.includes('separ')) &&
-          (v.includes('higien') || v.includes('desinfect')) &&
-          (v.includes('observ') || v.includes('monitor') || v.includes('registro'))
-        );
-      },
-      tutor: 'Incluí aislamiento, refuerzo de higiene y vigilancia del resto de los animales.',
-      explanation: 'En un brote respiratorio, separar casos, reforzar higiene y monitorizar al grupo ayuda a contener la difusión.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Zoonosis sospechosa',
-      title: 'Riesgo zoonótico',
-      instruction: 'Un perro presenta signos compatibles con una enfermedad potencialmente transmisible a humanos. Marca en verde acciones adecuadas.',
-      items: [
-        { text: 'Usar guantes y lavado estricto de manos', color: 'green' },
-        { text: 'Evitar que niños o personas inmunodeprimidas tengan contacto cercano', color: 'green' },
-        { text: 'Permitir lamidos en cara y manos de los visitantes', color: 'red' },
-        { text: 'Seguir las indicaciones del veterinario sobre pruebas y notificación', color: 'green' }
-      ],
-      tutor: 'Ante duda de zoonosis, aplicá siempre el principio de precaución.',
-      explanation: 'El manejo de zoonosis requiere medidas de protección personal y comunicación responsable.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Digestivo',
-      title: 'Cuadro digestivo infeccioso',
-      instruction: 'En una guardia llegan varios cachorros con diarrea hemorrágica y vómitos. Selecciona acciones prioritarias.',
-      items: [
-        { text: 'Aislar a los cachorros de otros perros', correct: true },
-        { text: 'Registrar signos vitales y estado de hidratación', correct: true },
-        { text: 'Limpiar y desinfectar inmediatamente las áreas contaminadas', correct: true },
-        { text: 'Permitir que compartan patios mientras “se ve qué pasa”', correct: false }
-      ],
-      tutor: 'Pensá en posible etiología infecciosa de alto contagio en cachorros.',
-      explanation: 'Los cuadros digestivos agudos en grupo suelen indicar agentes muy contagiosos que exigen aislamiento y desinfección rigurosa.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Vectores',
-      title: 'Infestación por vectores',
-      instruction: 'En una pensión se detecta una infestación importante de garrapatas. Marca en verde las medidas correctas.',
-      items: [
-        { text: 'Tratar a todos los animales con antiparasitarios adecuados', color: 'green' },
-        { text: 'Tratar también el ambiente (caniles, patios, grietas)', color: 'green' },
-        { text: 'Confiar solo en un baño rápido sin seguimiento', color: 'red' },
-        { text: 'Revisar periódicamente para detectar reinfestaciones', color: 'green' }
-      ],
-      tutor: 'Recordá que las garrapatas pueden transmitir varios agentes infecciosos.',
-      explanation: 'El control de ectoparásitos es esencial para prevenir enfermedades transmitidas por vectores.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Respiratorio',
-      title: 'Enfermedad respiratoria en gatil',
-      instruction: 'En un gatil varios animales presentan estornudos, conjuntivitis y secreción nasal. Selecciona buenas prácticas.',
-      items: [
-        { text: 'Separar gatos sintomáticos de los aparentemente sanos', correct: true },
-        { text: 'Limitar movimientos de animales entre jaulas', correct: true },
-        { text: 'Refuerzo de limpieza de comederos, bebederos y bandejas sanitarias', correct: true },
-        { text: 'Permitir que los gatos compartan utensilios sin desinfección', correct: false }
-      ],
-      tutor: 'Muchos agentes respiratorios felinos se diseminan rápido en espacios cerrados.',
-      explanation: 'Las infecciones respiratorias felinas requieren manejo cuidadoso de contacto directo e indirecto.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Mordedura',
-      title: 'Mordedura y sospecha de rabia',
-      instruction: 'Un perro sin antecedentes vacunales muerde a una persona. Marca en verde las acciones correctas.',
-      items: [
-        { text: 'Informar de inmediato al veterinario responsable y a la autoridad sanitaria si corresponde', color: 'green' },
-        { text: 'Registrar datos del animal y de la persona mordida', color: 'green' },
-        { text: 'Minimizar el incidente y no dejar constancia escrita', color: 'red' },
-        { text: 'Evitar manipular al animal sin las debidas medidas de seguridad', color: 'green' }
-      ],
-      tutor: 'Las mordeduras de animales sin vacuna antirrábica deben manejarse bajo protocolo estricto.',
-      explanation: 'El riesgo de rabia exige procedimientos de notificación y control claramente establecidos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Crónico',
-      title: 'Infección crónica en un gato',
-      instruction: 'Un gato positivo a una infección crónica viral vive en un hogar con otros gatos. Selecciona medidas razonables.',
-      items: [
-        { text: 'Control veterinario periódico y vacunación del resto', correct: true },
-        { text: 'Evitar que comparta comederos y bebederos sin higiene', correct: true },
-        { text: 'Informar claramente al tutor sobre riesgos y cuidados', correct: true },
-        { text: 'Abandonar al animal por el diagnóstico', correct: false }
-      ],
-      tutor: 'El manejo responsable permite buena calidad de vida y reducción del riesgo para otros animales.',
-      explanation: 'Las infecciones crónicas requieren convivencia planificada y medidas de higiene reforzadas.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Hospitalización',
-      title: 'Control de infecciones en internación',
-      instruction: 'Marca en verde prácticas adecuadas en un área de internación.',
-      items: [
-        { text: 'Lavado de manos entre pacientes o uso de desinfectante apropiado', color: 'green' },
-        { text: 'Reutilizar sin lavar el mismo equipo en animales distintos', color: 'red' },
-        { text: 'Limpieza y desinfección periódica de jaulas y superficies', color: 'green' },
-        { text: 'Rotular correctamente jaulas con información sanitaria relevante', color: 'green' }
-      ],
-      tutor: 'Cada paciente hospitalizado es una oportunidad de transmisión si no se cuidan las medidas básicas.',
-      explanation: 'La internación concentra animales vulnerables, por lo que la higiene es crítica.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Alimentos/agua',
-      title: 'Fuente alimentaria contaminada',
-      instruction: 'En un criadero, varios animales enferman tras consumir el mismo alimento. Selecciona medidas lógicas.',
-      items: [
-        { text: 'Retirar inmediatamente el alimento sospechoso', correct: true },
-        { text: 'Conservar una muestra para posible análisis', correct: true },
-        { text: 'Revisar condiciones de almacenamiento y fecha de vencimiento', correct: true },
-        { text: 'Seguir suministrando el mismo lote hasta confirmación', correct: false }
-      ],
-      tutor: 'Recordá que el agua también puede ser fuente de infección.',
-      explanation: 'Las infecciones transmitidas por alimentos o agua requieren actuar rápido sobre la fuente.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Comunicación',
-      title: 'Información a tutores en brotes',
-      instruction: 'Durante un brote en una guardería, marca en verde estrategias de comunicación apropiadas con los tutores.',
-      items: [
-        { text: 'Informar con transparencia sobre la situación y las medidas tomadas', color: 'green' },
-        { text: 'Ocultar la existencia del brote para evitar preocupaciones', color: 'red' },
-        { text: 'Recomendar observación de sus animales en casa y consulta ante signos', color: 'green' },
-        { text: 'Dar instrucciones claras sobre vacunación y prevención futura', color: 'green' }
-      ],
-      tutor: 'La confianza se mantiene con información clara y responsable.',
-      explanation: 'La comunicación adecuada con tutores es parte del manejo de brotes infecciosos.'
-    }
-  ],
-
-  // ===================== PRÁCTICA =====================
-  practica: [
-    {
-      type: 'checklist',
-      badge: 'Rutinas',
-      title: 'Rutina diaria de bioseguridad',
-      instruction: 'Selecciona acciones que deberían formar parte de la rutina diaria en un centro con muchos animales.',
-      items: [
-        { text: 'Limpieza y desinfección de superficies de contacto', correct: true },
-        { text: 'Cambio diario de agua y limpieza de bebederos', correct: true },
-        { text: 'Revisión diaria de signos de enfermedad en cada animal', correct: true },
-        { text: 'Uso de ropa de trabajo exclusiva del centro', correct: true }
-      ],
-      tutor: 'Convertí estas acciones en hábitos constantes, no solo durante brotes.',
-      explanation: 'Las rutinas de bioseguridad reducen el riesgo basal de infecciones.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Lavado de manos',
-      title: 'Higiene de manos',
-      instruction: 'Marca en verde prácticas correctas sobre higiene de manos.',
-      items: [
-        { text: 'Lavarse las manos después de manipular cada animal o usar desinfectante adecuado', color: 'green' },
-        { text: 'Lavarse solo si las manos “se ven sucias”', color: 'red' },
-        { text: 'Evitar usar joyas que dificulten la correcta higiene', color: 'green' },
-        { text: 'Secar las manos con toallas compartidas sin recambio', color: 'red' }
-      ],
-      tutor: 'El lavado de manos es una de las medidas más efectivas y sencillas.',
-      explanation: 'La transmisión cruzada se reduce significativamente con higiene de manos adecuada.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Material',
-      title: 'Manejo de material contaminado',
-      instruction: 'Selecciona prácticas correctas para manejar material potencialmente contaminado.',
-      items: [
-        { text: 'Usar contenedores adecuados para residuos biológicos', correct: true },
-        { text: 'No reencapuchar agujas usadas y desecharlas en descartadores rígidos', correct: true },
-        { text: 'Desinfectar instrumental reutilizable según protocolo', correct: true },
-        { text: 'Mezclar residuos comunes con biológicos sin distinción', correct: false }
-      ],
-      tutor: 'El manejo seguro de residuos protege al personal y al ambiente.',
-      explanation: 'Los residuos biológicos requieren circuitos específicos de eliminación.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Observación',
-      title: 'Detección precoz de signos infecciosos',
-      instruction: 'Marca en verde buenas prácticas de observación.',
-      items: [
-        { text: 'Anotar cualquier cambio en apetito, conducta o eliminaciones', color: 'green' },
-        { text: 'Ignorar signos leves porque “ya se pasarán”', color: 'red' },
-        { text: 'Comparar el estado actual con días anteriores', color: 'green' },
-        { text: 'Comunicar al veterinario cambios sospechosos', color: 'green' }
-      ],
-      tutor: 'La observación diaria es clave para detectar casos en etapas tempranas.',
-      explanation: 'Los primeros signos suelen ser sutiles, por lo que la vigilancia constante es fundamental.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Registros',
-      title: 'Registros sanitarios',
-      instruction: 'Selecciona información que debería constar en los registros sanitarios de cada animal.',
-      items: [
-        { text: 'Fecha y tipo de vacunaciones', correct: true },
-        { text: 'Desparasitaciones realizadas', correct: true },
-        { text: 'Enfermedades previas y tratamientos', correct: true },
-        { text: 'Resultados de pruebas diagnósticas relevantes', correct: true }
-      ],
-      tutor: 'Los registros facilitan la toma de decisiones ante sospechas infecciosas.',
-      explanation: 'Un historial sanitario completo permite valorar riesgos y planificar medidas preventivas.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Limpieza',
-      title: 'Orden de limpieza',
-      instruction: 'Marca en verde el orden de limpieza más seguro.',
-      items: [
-        { text: 'Limpiar primero áreas de animales sanos y luego las de enfermos', color: 'green' },
-        { text: 'Usar siempre el mismo material sin desinfección entre áreas', color: 'red' },
-        { text: 'Cambiar guantes o lavarse las manos al pasar de un área a otra', color: 'green' },
-        { text: 'No seguir ningún orden específico', color: 'red' }
-      ],
-      tutor: 'El orden en la limpieza ayuda a evitar llevar patógenos de zonas de riesgo al resto del establecimiento.',
-      explanation: 'La secuencia de trabajo debe minimizar la diseminación de agentes infecciosos.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Educación',
-      title: 'Educación al tutor',
-      instruction: 'Selecciona temas que conviene explicar a los tutores de los animales.',
-      items: [
-        { text: 'Importancia de las vacunas y desparasitaciones', correct: true },
-        { text: 'Medidas de higiene en el hogar (manejo de heces, limpieza de comederos)', correct: true },
-        { text: 'Riesgos de compartir objetos entre animales desconocidos', correct: true },
-        { text: 'Necesidad de acudir pronto ante signos de enfermedad', correct: true }
-      ],
-      tutor: 'La prevención también se construye con información clara a los tutores.',
-      explanation: 'La educación al tutor extiende las prácticas de prevención más allá de la clínica o refugio.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Vacunas',
-      title: 'Revisión de carnet sanitario',
-      instruction: 'Marca en verde buenas prácticas al revisar un carnet sanitario.',
-      items: [
-        { text: 'Verificar fechas y tipos de vacunas aplicadas', color: 'green' },
-        { text: 'Comprobar si faltan refuerzos según calendario', color: 'green' },
-        { text: 'No registrar las vacunas nuevas que se aplican', color: 'red' },
-        { text: 'Anotar en el carnet cualquier nueva vacunación realizada', color: 'green' }
-      ],
-      tutor: 'El carnet es el resumen portátil del estado inmunitario del animal.',
-      explanation: 'La revisión del carnet ayuda a identificar lagunas en la protección vacunal.'
-    },
-    {
-      type: 'checklist',
-      badge: 'Plan sanitario',
-      title: 'Apoyo al plan sanitario',
-      instruction: 'Selecciona tareas con las que puede colaborar el asistente en la implementación del plan sanitario.',
-      items: [
-        { text: 'Organizar recordatorios de vacunación y desparasitación', correct: true },
-        { text: 'Preparar y mantener listas de chequeo de limpieza y desinfección', correct: true },
-        { text: 'Ayudar en la toma de muestras según indicaciones', correct: true },
-        { text: 'Desatender las indicaciones del plan y “hacer a ojo”', correct: false }
-      ],
-      tutor: 'Tu trabajo sostiene en la práctica el plan sanitario diseñado por el veterinario.',
-      explanation: 'La implementación efectiva del plan sanitario depende del trabajo coordinado del equipo.'
-    },
-    {
-      type: 'traffic',
-      badge: 'Cierre',
-      title: 'Sentido del módulo',
-      instruction: 'Marca en verde ideas que resumen el enfoque de este módulo.',
-      items: [
-        { text: 'Comprender cómo se transmiten y se previenen las infecciones', color: 'green' },
-        { text: 'Aplicar medidas de higiene y bioseguridad en el día a día', color: 'green' },
-        { text: 'Ver las enfermedades infecciosas solo como un problema del veterinario', color: 'red' },
-        { text: 'Integrar el rol del asistente en la vigilancia y el control', color: 'green' }
-      ],
-      tutor: 'Todo el equipo forma parte de la prevención y el control de enfermedades infecciosas.',
-      explanation: 'El módulo destaca la importancia del trabajo coordinado para reducir el impacto de las infecciones.'
-    }
-  ]
-};
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'fundamentos epidemiológicos',
+                    title: 'definición de enfermedad infecciosa',
+                    instruction: 'explica qué caracteriza a una patología infecciosa y bajo qué condiciones logra manifestarse en el organismo animal.',
+                    tutor: 'considera que estas enfermedades no ocurren de forma aislada, sino que requieren de un invasor y un receptor sensible.',
+                    explanation: 'las enfermedades infecciosas ocurren cuando un agente encuentra condiciones para reproducirse en un hospedador causando daño severo.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['agente', 'hospedador', 'dano'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'ecología de la enfermedad',
+                    title: 'la tríada epidemiológica',
+                    instruction: 'describe los tres grupos de factores que deben interactuar obligatoriamente para que aparezca una enfermedad.',
+                    tutor: 'visualiza un triángulo donde cada vértice representa un componente indispensable para el equilibrio o desequilibrio sanitario.',
+                    explanation: 'la enfermedad resulta de la interacción compleja entre el hospedador, el agente infeccioso y el ambiente en el que conviven.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['hospedador', 'agente', 'ambiente'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'clasificación de determinantes',
+                    title: 'factores del hospedador',
+                    instruction: 'identifica las variables intrínsecas que pertenecen exclusivamente al individuo y que condicionan su susceptibilidad a enfermar.',
+                    items: [
+                        { text: 'Especie', correct: true },
+                        { text: 'Raza', correct: true },
+                        { text: 'Sexo', correct: true },
+                        { text: 'Clima', correct: false },
+                        { text: 'Localización geográfica', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca aquellas características biológicas naturales con las que nace el animal y que no dependen del entorno exterior.',
+                    explanation: 'los determinantes del hospedador que influyen en la enfermedad son la especie, la raza y el sexo del individuo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'dinámica de contagio',
+                    title: 'transmisión horizontal',
+                    instruction: 'relata la diferencia fundamental entre la vía de contagio directa y la indirecta en una población animal.',
+                    tutor: 'piensa en la necesidad o ausencia de un intermediario, ya sea un objeto inanimado o un ser vivo de otra especie.',
+                    explanation: 'la transmisión directa requiere contacto físico, mientras la indirecta utiliza un vehículo inanimado o un vector biológico intermediario.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['contacto', 'vehiculo', 'vector'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'parasitología básica',
+                    title: 'clasificación de huéspedes',
+                    instruction: 'Completar la frase:<br><br>el hospedador ______ es donde el parásito realiza la fase sexual, mientras el ______ alberga solo una parte de su desarrollo.',
+                    blanks: ['definitivo', 'intermediario'],
+                    tutor: 'diferencia entre el lugar donde el agente alcanza la madurez reproductiva y aquel donde solo evoluciona temporalmente.',
+                    explanation: 'el hospedador definitivo alberga la fase sexual y el intermediario es donde el parásito cumple parte de su ciclo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'morfología bacteriana',
+                    title: 'bacterias Gram positivas',
+                    instruction: 'define las características estructurales y químicas que permiten identificar a este grupo mediante el método de tinción.',
+                    tutor: 'reflexiona sobre el color final que adquiere la pared celular tras el proceso desarrollado por Christian Gram.',
+                    explanation: 'las bacterias Gram positivas se tiñen de azul o violeta debido a que poseen una capa de peptidoglicano muy gruesa.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['azul', 'violeta', 'peptidoglicano'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'agentes acelulares',
+                    title: 'componentes de los virus',
+                    instruction: 'selecciona las macromoléculas que forman la estructura básica de una partícula viral completa o virión.',
+                    items: [
+                        { text: 'Ácido nucleico (ADN o ARN)', correct: true },
+                        { text: 'Proteínas', correct: true },
+                        { text: 'Glúcidos y lípidos', correct: true },
+                        { text: 'Mitocondrias', correct: false },
+                        { text: 'Ribosomas propios', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica los elementos químicos que confieren propiedades biológicas al virus sin llegar a constituir una célula.',
+                    explanation: 'los virus contienen ácido nucleico y proteínas que se organizan para conferir propiedades al virión infeccioso.'
+                },
+                {
+                    type: 'text',
+                    badge: 'clasificación viral',
+                    title: 'criterios de taxonomía',
+                    instruction: 'resume los dos parámetros principales que utiliza el Comité Internacional para delimitar una familia de virus.',
+                    tutor: 'considera tanto la composición genética del agente como su apariencia física y forma de multiplicarse.',
+                    explanation: 'los criterios incluyen el tipo de ácido nucleico, la estrategia de replicación y la morfología del virión infectante.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['nucleico', 'replicacion', 'morfologia'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'biología de parásitos',
+                    title: 'tipos de ciclos de vida',
+                    instruction: 'Marca afirmaciones correctas sobre la reproducción y supervivencia parasitaria.',
+                    items: [
+                        { text: 'El ciclo directo requiere obligatoriamente de un vector.', color: 'red' },
+                        { text: 'En el ciclo indirecto se necesitan uno o más hospedadores intermediarios.', color: 'green' },
+                        { text: 'Los zooparásitos dependen exclusivamente de vegetales para sobrevivir.', color: 'red' },
+                        { text: 'Los endoparásitos viven en el interior de sus hospedadores.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia la complejidad del ciclo con la cantidad de especies distintas que el parásito debe habitar.',
+                    explanation: 'el ciclo indirecto requiere intermediarios, mientras los endoparásitos habitan el interior del hospedador para su supervivencia.'
+                },
+                {
+                    type: 'text',
+                    badge: 'programas sanitarios',
+                    title: 'enfermedades Core o esenciales',
+                    instruction: 'puntualiza qué define a una enfermedad dentro de la categoría "Core" y por qué su vacunación es prioritaria.',
+                    tutor: 'visualiza aquellas patologías que representan un peligro mortal para el animal o un riesgo de contagio para los humanos.',
+                    explanation: 'son enfermedades de vacunación estricta u obligatoria por ser zoonóticas o tener una alta tasa de mortalidad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['estricta', 'obligatoria', 'zoonoticas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'patología comparada',
+                    title: 'patogenicidad vs. virulencia',
+                    instruction: 'analiza la distinción técnica entre estos dos conceptos referidos a la capacidad de un agente para causar daño.',
+                    tutor: 'reflexiona sobre la diferencia entre simplemente generar un cuadro clínico y el potencial de que este sea mortal.',
+                    explanation: 'la patogenicidad es la capacidad de producir una enfermedad, mientras la virulencia mide la gravedad de dicho cuadro.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['capacidad', 'producir', 'enfermedad'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'riesgos de propagación',
+                    title: 'el periodo de contagio',
+                    instruction: 'explica por qué un animal puede ser un riesgo para la población incluso antes de mostrar síntomas evidentes.',
+                    tutor: 'considera el intervalo que transcurre desde que el microorganismo ingresa al cuerpo hasta que el hospedador puede transmitirlo.',
+                    explanation: 'el periodo de contagio es el tiempo en que un animal puede infectar a otros individuos tras infectarse.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['tiempo', 'infectarse', 'otros'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'dinámica bacteriana',
+                    title: 'fase estacionaria del crecimiento',
+                    instruction: 'identifica las causas que provocan que una población de bacterias detenga su multiplicación acelerada en un medio.',
+                    items: [
+                        { text: 'Agotamiento de nutrientes', correct: true },
+                        { text: 'Acumulación de desechos metabólicos', correct: true },
+                        { text: 'Adaptación a proteínas nuevas', correct: false },
+                        { text: 'Aumento sostenido de la mortalidad', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los factores limitantes que aparecen cuando el ambiente se vuelve hostil por exceso de población y falta de recursos.',
+                    explanation: 'el crecimiento se reduce por el agotamiento de nutrientes y la acumulación de desechos producidos por las bacterias.'
+                },
+                {
+                    type: 'text',
+                    badge: 'virología avanzada',
+                    title: 'la capacidad de mutación',
+                    instruction: 'evalúa cómo la variabilidad genética del Calicivirus y el Coronavirus felino complica su control sanitario.',
+                    tutor: 'piensa en qué sucede con la eficacia de las vacunas cuando el virus original cambia constantemente su forma.',
+                    explanation: 'debido a que el virus muta con facilidad, aparecen múltiples cepas que complican la identificación y prevención.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['cepas', 'muta', 'prevencion'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'daño parasitario',
+                    title: 'tipos de acciones patógenas',
+                    instruction: 'Completar la frase:<br><br>la acción ______ ocurre al robar nutrientes del animal, mientras la ______ lesiona tejidos como músculos u órganos.',
+                    blanks: ['expoliadora', 'traumática'],
+                    tutor: 'diferencia entre el parásito que compite por la comida del hospedador y el que físicamente rompe sus estructuras internas.',
+                    explanation: 'el parásito ejerce acción expoliadora al alimentarse de nutrientes y acción traumática cuando lesiona los órganos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'inmunología neonatal',
+                    title: 'importancia del calostro',
+                    instruction: 'analiza por qué los cachorros que no reciben la primera leche materna requieren un protocolo de vacunación distinto.',
+                    tutor: 'considera la protección natural que se transfiere tras el parto y qué sucede si el animal queda desprotegido.',
+                    explanation: 'sin calostro no reciben inmunidad de la madre, por lo que requieren vacunación temprana a las cuatro semanas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['inmunidad', 'madre', 'temprana'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'bioseguridad clínica',
+                    title: 'riesgos de iatrogenia',
+                    instruction: 'selecciona las prácticas que, de realizarse incorrectamente por el personal de salud, podrían transmitir infecciones.',
+                    items: [
+                        { text: 'Prácticas médicas', correct: true },
+                        { text: 'Intervenciones quirúrgicas', correct: true },
+                        { text: 'Contacto con fómites', correct: false },
+                        { text: 'Inoculación por vectores naturales', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'enfócate en el tipo de transmisión que ocurre exclusivamente debido a la acción u omisión de los profesionales veterinarios.',
+                    explanation: 'la iatrogenia es la transmisión realizada por el personal de salud mediante prácticas médica y quirúrgica.'
+                },
+                {
+                    type: 'text',
+                    badge: 'enfermedades sistémicas',
+                    title: 'letalidad del Moquillo canino',
+                    instruction: 'juzga por qué el Distemper es considerado una de las virosis más peligrosas a pesar de los tratamientos de soporte.',
+                    tutor: 'reflexiona sobre el destino final de la infección cuando esta logra atravesar la barrera hematoencefálica.',
+                    explanation: 'esta infección tiene una alta tasa de mortalidad debido a una encefalitis que provoca graves síntomas nerviosos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['mortalidad', 'encefalitis', 'nerviosos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'bacteriología aplicada',
+                    title: 'factores de crecimiento óptimo',
+                    instruction: 'Marca afirmaciones correctas sobre los requisitos físicos de las bacterias.',
+                    items: [
+                        { text: 'Los termófilos crecen mejor a temperaturas inferiores a 0°C.', color: 'red' },
+                        { text: 'El pH mide la acidez o alcalinidad de la solución donde crecen.', color: 'green' },
+                        { text: 'La presión osmótica permite que las bacterias crezcan en el agua.', color: 'green' },
+                        { text: 'Los mesófilos prefieren temperaturas de hasta 90°C.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia cada grupo bacteriano con el rango térmico específico donde su multiplicación es más veloz.',
+                    explanation: 'el crecimiento bacteriano requiere controlar el pH y la presión según la temperatura óptima del grupo.'
+                },
+                {
+                    type: 'text',
+                    badge: 'alertas sanitarias',
+                    title: 'limitaciones diagnósticas en Carbunco',
+                    instruction: 'explica por qué está terminantemente prohibido realizar una necropsia ante la sospecha de Bacillus anthracis.',
+                    tutor: 'considera qué sucedería con las esporas del suelo si el cadáver del animal se abre exponiendo sus fluidos al aire.',
+                    explanation: 'el diagnóstico se hace con sangre periférica sin necropsia para evitar el riesgo de diseminar la enfermedad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['riesgo', 'diseminar', 'sangre'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'emergencias caninas',
+                    title: 'cuadro clínico de Parvovirosis',
+                    instruction: 'describe los síntomas que observarías en un cachorro de dos meses que ingresa a consulta con sospecha de Parvovirus.',
+                    tutor: 'busca las señales digestivas graves y el cambio de coloración en las deyecciones del animal.',
+                    explanation: 'el paciente presentará vómitos y diarrea con sangre debido a la deshidratación severa que provoca el virus.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['vomitos', 'diarrea', 'sangre'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'salud pública y fauna',
+                    title: 'transmisión de la Rabia',
+                    instruction: 'Marca afirmaciones correctas sobre el contagio de esta enfermedad mortal.',
+                    items: [
+                        { text: 'La rabia se transmite principalmente a través de la orina.', color: 'red' },
+                        { text: 'El virus se propaga a las personas mediante la saliva.', color: 'green' },
+                        { text: 'Las mordeduras y arañazos son las vías de entrada principales.', color: 'green' },
+                        { text: 'Solo los animales domésticos pueden portar el virus Rhabdoviridae.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia el fluido biológico bucal con el mecanismo de ataque de los carnívoros infectados.',
+                    explanation: 'el virus de la rabia se propaga por la saliva mediante mordeduras de animales domésticos o salvajes.'
+                },
+                {
+                    type: 'text',
+                    badge: 'toxicología bacteriana',
+                    title: 'parálisis por Botulismo',
+                    instruction: 'relata cómo progresa la debilidad muscular en un perro que ha ingerido toxinas de carne cruda o carroña.',
+                    tutor: 'visualiza el movimiento de la parálisis desde los miembros posteriores hacia adelante hasta afectar órganos vitales.',
+                    explanation: 'ocurre una debilidad ascendente simétrica que puede terminar en muerte por parálisis respiratoria.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['debilidad', 'ascendente', 'respiratoria'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'reproducción canina',
+                    title: 'eliminación de la Brucella canis',
+                    instruction: 'un criador tiene una hembra positiva a Brucelosis. Identifica qué fluidos y materiales son fuentes de infección.',
+                    items: [
+                        { text: 'Descargas vaginales', correct: true },
+                        { text: 'Semen de machos', correct: true },
+                        { text: 'Orina', correct: true },
+                        { text: 'Materia fecal de cachorros lactantes', correct: true },
+                        { text: 'Lágrimas', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca todos los medios por los cuales la bacteria abandona el cuerpo del animal infectado para contagiar a otros.',
+                    explanation: 'la Brucella se elimina por descargas vaginal, semen u orina, representando un riesgo de zoonosis.'
+                },
+                {
+                    type: 'text',
+                    badge: 'enfermedades de clima húmedo',
+                    title: 'contagio de Leptospirosis',
+                    instruction: 'propone un escenario de riesgo donde un perro de campo podría contraer Leptospirosis sin contacto directo con otro perro.',
+                    tutor: 'considera el papel de los reservorios silvestres y las condiciones del terreno tras una lluvia intensa.',
+                    explanation: 'el contagio ocurre al tomar contacto con agua contaminada por la orina de ratas u otros animales infectados.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['agua', 'orina', 'ratas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'sintomatología felina',
+                    title: 'identificación de Calicivirus',
+                    instruction: 'Marca afirmaciones sobre los signos clínicos de esta gripe respiratoria aguda.',
+                    items: [
+                        { text: 'Provoca úlceras en la nariz, el paladar y la mucosa bucal.', color: 'green' },
+                        { text: 'El síntoma principal es el aumento súbito del apetito.', color: 'red' },
+                        { text: 'Causa estornudos, mucosidad y conjuntivitis.', color: 'green' },
+                        { text: 'Es una enfermedad que solo afecta a gatos adultos de interior.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las lesiones dolorosas en la cavidad oral que impiden que el gato pueda alimentarse normalmente.',
+                    explanation: 'el calicivirus produce estornudos y úlceras en la mucosa bucal, siendo muy contagioso entre felinos.'
+                },
+                {
+                    type: 'text',
+                    badge: 'oncología viral',
+                    title: 'transmisión de Leucemia Felina (ViLeF)',
+                    instruction: 'describe las conductas sociales de los gatos que facilitan la propagación del virus de la leucemia entre ellos.',
+                    tutor: 'piensa en cómo el acicalamiento mutuo y los enfrentamientos territoriales intercambian fluidos corporales infectivos.',
+                    explanation: 'se transmite por el lamido habitual o por heridas de peleas, ya que el virus abunda en la saliva.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['lamido', 'saliva', 'peleas'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'riesgos en hospitalización',
+                    title: 'Salmonelosis y estrés',
+                    instruction: 'identifica los factores que aumentan la probabilidad de que un animal internado desarrolle un brote de Salmonella.',
+                    items: [
+                        { text: 'Estrés por hospitalización', correct: true },
+                        { text: 'Hacinamiento', correct: true },
+                        { text: 'Inmunodepresión', correct: true },
+                        { text: 'Exceso de ejercicio físico', correct: false },
+                        { text: 'Dieta rica en fibra', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los estados que debilitan las defensas naturales del intestino y facilitan la colonización por bacterias gram negativas.',
+                    explanation: 'el riesgo de salmonelosis aumenta por el estrés, el hacinamiento o la inmunodepresión del animal afectado.'
+                },
+                {
+                    type: 'text',
+                    badge: 'pediatría veterinaria',
+                    title: 'Herpesvirus en neonatos',
+                    instruction: 'relata por qué los cachorros recién nacidos son víctimas mortales del Herpesvirus a diferencia de los perros adultos.',
+                    tutor: 'reflexiona sobre la relación entre el calor del cuerpo del animal y la capacidad de replicación del virus.',
+                    explanation: 'en cachorros la temperatura corporal es baja, lo que permite que el virus se desarrolle y mate al animal.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['temperatura', 'corporal', 'baja'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'enfermedades de aves',
+                    title: 'reservorios de Influenza aviar',
+                    instruction: 'Marca afirmaciones correctas sobre el comportamiento epidemiológico de la gripe aviar.',
+                    items: [
+                        { text: 'Los patos salvajes constituyen el reservorio natural de estos virus.', color: 'green' },
+                        { text: 'Las aves reservorio son las que mueren más rápido por la infección.', color: 'red' },
+                        { text: 'Provoca goteo nasal, estornudos y crestas de color morado.', color: 'green' },
+                        { text: 'Existe una cura 100% segura para todas las cepas actuales.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica a las especies que portan el virus sin enfermar gravemente y lo diseminan en sus migraciones.',
+                    explanation: 'los patos salvajes son el reservorio de la influenza que causa estornudos y muerte súbita en aves.'
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'técnica de laboratorio',
+                    title: 'pasos de la infección vírica',
+                    instruction: 'ordena y selecciona las etapas secuenciales que sigue un virus para invadir una célula y producir nuevas partículas.',
+                    items: [
+                        { text: 'Unión o adsorción', correct: true },
+                        { text: 'Penetración', correct: true },
+                        { text: 'Pérdida de cubierta (eclipse)', correct: true },
+                        { text: 'Período de síntesis', correct: true },
+                        { text: 'Maduración y liberación', correct: true },
+                        { text: 'Mitosis celular', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue el camino del virus desde que toca la membrana celular hasta que las copias terminadas salen al exterior.',
+                    explanation: 'la infección requiere la unión y penetración celular para iniciar la síntesis y liberación de virus.'
+                },
+                {
+                    type: 'text',
+                    badge: 'identificación bacteriana',
+                    title: 'procedimiento de tinción Gram',
+                    instruction: 'explica el objetivo práctico de aplicar este método colorimétrico sobre una muestra de cultivo bacteriano.',
+                    tutor: 'asocia el resultado de la tinción con la división diagnóstica principal que utiliza la bacteriología.',
+                    explanation: 'el objetivo es clasificar a las bacterias en dos grupos (Gram+ y Gram-) mediante este método específico.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['clasificar', 'grupos', 'metodo'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'medicina preventiva',
+                    title: 'calendario de vacunación canino',
+                    instruction: 'Completar la frase:<br><br>la vacuna polivalente se aplica entre las ______ semanas y la antirrábica a partir de los ______ meses de nacido.',
+                    blanks: ['8-10', '3'],
+                    tutor: 'busca los rangos de edad estándar en la tabla de vacunación para garantizar la inmunidad del perro.',
+                    explanation: 'el plan inicia a las 8 semanas y culmina con la vacuna antirrábica a los 3 meses.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'manejo de zoonosis',
+                    title: 'prevención de Salmonelosis',
+                    instruction: 'Marca afirmaciones sobre las acciones correctas tras detectar un brote de Salmonella.',
+                    items: [
+                        { text: 'El aislamiento de los animales infectados es una medida prioritaria.', color: 'green' },
+                        { text: 'No es necesario lavarse las manos tras manipular animales positivos.', color: 'red' },
+                        { text: 'La higiene rigurosa es fundamental para evitar el contagio humano.', color: 'green' },
+                        { text: 'Se deben mezclar infectados con animales sanos para generar inmunidad.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'prioriza las barreras físicas y de desinfección para proteger tanto a otros animales como a los propietarios.',
+                    explanation: 'ante un brote se requiere higiene y aislamiento de los animales para evitar el contagio zoonótico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'analítica diagnóstica',
+                    title: 'confirmación de Botulismo',
+                    instruction: 'detalla qué muestras biológicas debe remitir el auxiliar al laboratorio para confirmar la presencia de toxina botulínica.',
+                    tutor: 'busca los tres materiales corporales donde se puede hallar la neurotoxina preformada tras la ingestión.',
+                    explanation: 'el diagnóstico se confirma hallando la toxina en muestras de suero, heces y vómitos del paciente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['suero', 'heces', 'vomitos'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'metodología epidemiológica',
+                    title: 'elementos del ciclo biológico',
+                    instruction: 'selecciona los factores técnicos que deben registrarse al estudiar el ciclo vital de un nuevo agente infeccioso.',
+                    items: [
+                        { text: 'Agente etiológico', correct: true },
+                        { text: 'Tipo de ciclo', correct: true },
+                        { text: 'Vía de entrada y salida', correct: true },
+                        { text: 'Periodo prepatente', correct: true },
+                        { text: 'Nombre del propietario', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica los datos científicos que permiten conocer cómo se mantiene y transmite la enfermedad en la naturaleza.',
+                    explanation: 'el ciclo biológico considera el agente, la vía de entrada y el periodo prepatente del parásito.'
+                },
+                {
+                    type: 'text',
+                    badge: 'terapéutica intensiva',
+                    title: 'tratamiento del Tétanos',
+                    instruction: 'describe las medidas farmacológicas inmediatas para tratar a un perro con rigidez muscular extrema por Clostridium tetani.',
+                    tutor: 'busca cómo neutralizar la toxina antes de que alcance el sistema nervioso y qué antibiótico elimina al bacilo.',
+                    explanation: 'se administra la antitoxina y penicilinas para evitar que la neurotoxina dañe el SNC del animal.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['antitoxina', 'penicilinas', 'snc'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'desinfección ambiental',
+                    title: 'control de Panleucopenia felina',
+                    instruction: 'Marca reglas para limpiar un entorno donde hubo gatos con enteritis infecciosa.',
+                    items: [
+                        { text: 'Se deben usar desinfectantes eficaces en ropa y manos.', color: 'green' },
+                        { text: 'El virus es poco resistente y muere solo con agua tibia.', color: 'red' },
+                        { text: 'El régimen de higiene debe ser estricto para evitar la contaminación.', color: 'green' },
+                        { text: 'No es necesario limpiar los recipientes de comida.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'considera la alta resistencia de este parvovirus en el medio ambiente y su facilidad para transportarse en objetos.',
+                    explanation: 'requiere el uso de desinfectantes en ropa y manos para evitar la contaminación del entorno del gato.'
+                },
+                {
+                    type: 'text',
+                    badge: 'hematología clínica',
+                    title: 'diagnóstico de Hemobartonellosis',
+                    instruction: 'explica el procedimiento técnico rápido para visualizar Mycoplasma haemofelis en la sangre de un gato anémico.',
+                    tutor: 'visualiza la preparación de una lámina de vidrio con una gota de sangre para su observación directa al microscopio.',
+                    explanation: 'el diagnóstico se realiza mediante la observación de un frotis de sangre periférica al microscopio.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['frotis', 'sangre', 'periferica'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'planes en producción',
+                    title: 'vacunación de Bovinos',
+                    items: [
+                        { text: 'Fiebre Aftosa (cada 6 meses)', correct: true },
+                        { text: 'Rabia (cada año)', correct: true },
+                        { text: 'Brucelosis (dosis única hembras)', correct: true },
+                        { text: 'Moquillo (cada mes)', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca en la tabla de ganadería los protocolos destinados a proteger el rendimiento productivo y la salud pública.',
+                    explanation: 'el plan incluye aftosa cada seis meses y brucelosis en hembras para asegurar la sanidad ganadera.'
+                }
+            ]
+        };
 
         let currentModule = '';
         let currentIndex = 0;
@@ -1238,10 +1193,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
@@ -1294,32 +1266,5 @@ const modules = {
             }
         }
     </script>
-<script>
-/* 🐾 HUELLAS SOLO EN PANTALLA INICIAL */
-let lastHuella = 0;
-
-document.addEventListener("mousemove", (e) => {
-    // SOLO cuando está visible la pantalla de selección
-    const inicio = document.getElementById("selectionScreen");
-    if (!inicio || inicio.style.display === "none") return;
-
-    const now = Date.now();
-    if (now - lastHuella < 140) return; // velocidad suave
-    lastHuella = now;
-
-    const huella = document.createElement("span");
-    huella.className = "huella";
-    huella.textContent = "🐾";
-
-    huella.style.left = (e.clientX + 4) + "px";
-    huella.style.top = (e.clientY + 4) + "px";
-
-    document.body.appendChild(huella);
-
-    setTimeout(() => {
-        huella.remove();
-    }, 2800);
-});
-</script>
 </body>
 </html>
